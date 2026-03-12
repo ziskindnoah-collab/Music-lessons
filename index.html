@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toronto's Top Music Lessons</title>
+  <meta
+    name="description"
+    content="In-home music lessons across Toronto and North York. Piano, guitar, voice, and band classes that build confidence, creativity, resilience, and communication."
+  />
+  <style>
+    :root{
+      --bg:#fffaf5;
+      --bg2:#fff2e7;
+      --card:#ffffff;
+      --text:#1e1b18;
+      --muted:#6f655d;
+      --line:#ead8c8;
+      --primary:#e67e22;
+      --primary-dark:#bf5a00;
+      --primary-soft:#fff0e1;
+      --shadow:0 18px 50px rgba(51,28,7,.10);
+      --radius:22px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      background:
+        radial-gradient(circle at top left, #fff5ea 0%, #fffaf5 30%, #fffaf5 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    .container{width:min(92%,var(--max));margin:0 auto}
+    .section{padding:92px 0}
+    .eyebrow{
+      display:inline-block;
+      background:var(--primary-soft);
+      color:var(--primary-dark);
+      border:1px solid #ffd4ad;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.92rem;
+      font-weight:800;
+      letter-spacing:.02em;
+      margin-bottom:18px;
+    }
+    h1,h2,h3,h4{line-height:1.12;margin:0 0 14px}
+    h1{font-size:clamp(2.5rem,5vw,4.8rem)}
+    h2{font-size:clamp(2rem,4vw,3rem)}
+    h3{font-size:1.25rem}
+    p{margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .lead{font-size:1.08rem;color:#f7efe9}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border:none;
+      cursor:pointer;
+      padding:15px 24px;
+      border-radius:999px;
+      font-weight:800;
+      transition:.2s ease;
+      box-shadow:var(--shadow);
+      font-size:1rem;
+    }
+    .btn-primary{
+      background:linear-gradient(180deg,var(--primary),var(--primary-dark));
+      color:#fff;
+    }
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-secondary{
+      background:#fff;
+      color:var(--primary-dark);
+      border:1px solid #ffd1ad;
+    }
+    .btn-secondary:hover{transform:translateY(-2px)}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    /* Header */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(255,250,245,.88);
+      border-bottom:1px solid rgba(234,216,200,.8);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .brand-mark{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background:linear-gradient(180deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:1.2rem;
+      box-shadow:var(--shadow);
+      flex:0 0 auto;
+    }
+    .brand-text{
+      font-weight:900;
+      color:#301a09;
+      line-height:1.05;
+    }
+    .brand-text small{
+      display:block;
+      color:var(--muted);
+      font-size:.8rem;
+      font-weight:700;
+      margin-top:3px;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav-links a{
+      font-weight:700;
+      color:#3a2a1d;
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      color:#fff;
+      background:
+        linear-gradient(120deg, rgba(36,18,3,.78), rgba(77,39,5,.46)),
+        url("https://images.unsplash.com/photo-1514119412350-e174d90d280e?auto=format&fit=crop&w=1600&q=80") center/cover;
+      padding:90px 0 70px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:34px;
+      align-items:center;
+      min-height:72vh;
+    }
+    .hero h1{max-width:820px}
+    .hero p{max-width:760px}
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:22px;
+    }
+    .hero-panel{
+      padding:26px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(8px);
+    }
+    .mini-list{
+      display:grid;
+      gap:12px;
+      margin-top:12px;
+    }
+    .mini-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:rgba(255,255,255,.08);
+      padding:12px 14px;
+      border-radius:16px;
+    }
+    .mini-item span{
+      width:28px;
+      height:28px;
+      border-radius:10px;
+      background:rgba(255,255,255,.18);
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    /* trust strip */
+    .trust-strip{
+      margin-top:-28px;
+      position:relative;
+      z-index:2;
+    }
+    .trust-wrap{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .trust-box{
+      padding:18px 20px;
+      text-align:center;
+      font-weight:800;
+    }
+
+    /* grids */
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .feature{
+      padding:28px;
+    }
+    .icon{
+      width:54px;
+      height:54px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:var(--primary-soft);
+      color:var(--primary-dark);
+      font-size:1.35rem;
+      margin-bottom:16px;
+      border:1px solid #ffd7b6;
+    }
+
+    /* split */
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:34px;
+      align-items:center;
+    }
+    .photo{
+      overflow:hidden;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      background:#fff;
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      min-height:460px;
+      object-fit:cover;
+    }
+    .checklist{
+      display:grid;
+      gap:12px;
+      margin-top:18px;
+    }
+    .check{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:12px 14px;
+      border-radius:16px;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+    .check b{
+      color:var(--primary-dark);
+      font-size:1rem;
+    }
+
+    /* lesson cards */
+    .lesson-card{
+      overflow:hidden;
+      padding:0;
+    }
+    .lesson-card img{
+      height:220px;
+      width:100%;
+      object-fit:cover;
+      border-bottom:1px solid var(--line);
+    }
+    .lesson-content{padding:22px}
+
+    /* pricing */
+    .price-card{
+      padding:28px;
+      position:relative;
+    }
+    .badge{
+      position:absolute;
+      top:18px;
+      right:18px;
+      background:var(--primary-soft);
+      color:var(--primary-dark);
+      border:1px solid #ffd4ad;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.85rem;
+    }
+    .price{
+      font-size:2.3rem;
+      font-weight:900;
+      color:var(--primary-dark);
+      margin:8px 0 8px;
+    }
+    .price-list{
+      margin:16px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+    }
+
+    /* service area */
+    .area-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--line);
+      font-weight:700;
+      color:#4b3728;
+    }
+
+    /* testimonials */
+    .quote{
+      padding:28px;
+      position:relative;
+    }
+    .quote::before{
+      content:"“";
+      position:absolute;
+      top:12px;
+      left:18px;
+      font-size:4rem;
+      line-height:1;
+      color:#ffd7b4;
+      font-weight:900;
+    }
+    .quote p{padding-top:22px}
+    .quote footer{
+      margin-top:16px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    /* booking */
+    .booking{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+      align-items:start;
+    }
+    .form-card{padding:28px}
+    form{display:grid;gap:14px}
+    .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    input, select, textarea{
+      width:100%;
+      padding:15px 16px;
+      border-radius:15px;
+      border:1px solid #dbc6b5;
+      font:inherit;
+      background:#fff;
+      color:var(--text);
+    }
+    textarea{min-height:130px;resize:vertical}
+    .help{
+      color:var(--muted);
+      font-size:.94rem;
+    }
+    .calendar-card{
+      padding:28px;
+      position:sticky;
+      top:92px;
+      background:
+        linear-gradient(180deg,#fff, #fff7ef);
+    }
+    .calendar-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:16px;
+    }
+    .slot{
+      text-align:center;
+      padding:12px 10px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:800;
+      color:#4d3928;
+    }
+    .schedule-box{
+      margin-top:18px;
+      padding:16px;
+      border-radius:16px;
+      background:var(--primary-soft);
+      border:1px solid #ffd3ab;
+      color:#663200;
+    }
+    .success{
+      display:none;
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:#eefbf1;
+      border:1px solid #cfead6;
+      color:#1d6b36;
+      font-weight:800;
+    }
+
+    /* faq */
+    .faq{
+      display:grid;
+      gap:14px;
+    }
+    .faq-item{
+      padding:0;
+      overflow:hidden;
+    }
+    .faq-btn{
+      width:100%;
+      background:#fff;
+      border:none;
+      text-align:left;
+      font:inherit;
+      padding:20px 22px;
+      font-weight:800;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      color:#2f241b;
+    }
+    .faq-content{
+      display:none;
+      padding:0 22px 20px;
+      color:var(--muted);
+    }
+
+    /* chatbot */
+    .chat-wrap{
+      display:grid;
+      grid-template-columns:1fr .95fr;
+      gap:24px;
+      align-items:start;
+    }
+    .chatbot{
+      overflow:hidden;
+    }
+    .chat-head{
+      background:linear-gradient(180deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      padding:18px 20px;
+      font-weight:900;
+    }
+    .chat-body{
+      background:#fffdfa;
+      height:340px;
+      overflow-y:auto;
+      padding:18px;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+    .msg{
+      max-width:86%;
+      padding:12px 14px;
+      border-radius:16px;
+      margin-bottom:10px;
+      font-size:.98rem;
+    }
+    .bot{
+      background:var(--primary-soft);
+      color:#5d2e00;
+      border-bottom-left-radius:6px;
+    }
+    .user{
+      background:#ffe0c1;
+      color:#4a2300;
+      border-bottom-right-radius:6px;
+      margin-left:auto;
+    }
+    .chat-input{
+      display:flex;
+      gap:10px;
+      padding:14px;
+      background:#fff;
+    }
+    .chat-input input{margin:0}
+
+    /* contact/footer */
+    .contact-card{padding:24px}
+    .footer{
+      padding:46px 0 60px;
+      background:#22160f;
+      color:rgba(255,255,255,.9);
+      margin-top:40px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:24px;
+      align-items:center;
+    }
+    .footer .muted{color:rgba(255,255,255,.72)}
+    .footer-links{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .footer a{color:#ffd2ab}
+
+    /* mobile */
+    @media (max-width: 980px){
+      .hero-grid,
+      .split,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .booking,
+      .chat-wrap,
+      .footer-grid,
+      .row-2,
+      .trust-wrap{
+        grid-template-columns:1fr;
+      }
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .nav-links{
+        justify-content:flex-start;
+      }
+      .calendar-card{
+        position:static;
+      }
+      .hero{padding-top:66px}
+      .hero-panel{order:-1}
+      .calendar-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width: 640px){
+      .section{padding:72px 0}
+      .calendar-grid{grid-template-columns:1fr 1fr}
+      .btn{width:100%}
+      .hero-actions{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">🎹🎸</div>
+        <div class="brand-text">
+          Toronto's Top Music Lessons
+          <small>Piano • Guitar • Voice • Band Classes</small>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#program">Program</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#booking">Schedule</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="#booking">Book a Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Serving Toronto, North York, and surrounding areas</div>
+        <h1>Music Lessons That Build Confidence, Creativity, and Life Skills</h1>
+        <p class="lead">
+          Music to us is not just about learning. It is about helping students build
+          resilience, confidence, communication, discipline, and creativity that carry
+          into everyday life.
+        </p>
+        <p class="lead">
+          We create a safe and encouraging space for all ages through piano, guitar,
+          singing, and band classes — and we make it convenient for families with
+          <strong>in-home lessons</strong>. We come to you.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Book Your First Lesson</a>
+          <a class="btn btn-secondary" href="#program">Explore the Program</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>Why parents love this program</h3>
+        <div class="mini-list">
+          <div class="mini-item"><span>🏠</span><div><strong>In-home convenience</strong><br>We come to your home so music fits into your family's schedule.</div></div>
+          <div class="mini-item"><span>🎓</span><div><strong>Dedicated teachers</strong><br>Musicians and strong academic role models support every student.</div></div>
+          <div class="mini-item"><span>🎵</span><div><strong>More than music</strong><br>Lessons help students grow in confidence, focus, and self-expression.</div></div>
+          <div class="mini-item"><span>🤝</span><div><strong>Band classes available</strong><br>Students can collaborate, perform, and build teamwork skills.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="container trust-wrap">
+      <div class="card trust-box">🎹 Piano Lessons</div>
+      <div class="card trust-box">🎸 Guitar Lessons</div>
+      <div class="card trust-box">🎤 Voice Lessons</div>
+      <div class="card trust-box">🥁 Band Classes</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Why choose us</div>
+      <h2>Life Skills Through Music</h2>
+      <p class="muted" style="max-width:760px;margin-bottom:28px;">
+        Our lessons are designed to help students become stronger musicians and stronger people.
+        We care about growth, encouragement, consistency, and giving students a place to express who they are.
+      </p>
+
+      <div class="grid-4">
+        <div class="card feature">
+          <div class="icon">💪</div>
+          <h3>Confidence</h3>
+          <p class="muted">Students build self-belief by learning new songs, overcoming challenges, and seeing steady progress.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🌱</div>
+          <h3>Resilience</h3>
+          <p class="muted">Music teaches patience, consistency, and how to keep going even when something is hard.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🗣️</div>
+          <h3>Communication</h3>
+          <p class="muted">Lessons help students listen, express themselves, and communicate with confidence.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🎨</div>
+          <h3>Creativity</h3>
+          <p class="muted">We create a safe space for imagination, musical exploration, and personal expression at every level.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="program">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Our philosophy</div>
+        <h2>A Program Built on Music, Mentorship, and Personal Growth</h2>
+        <p>
+          This program started from a deep passion for piano, guitar, and singing, but it became
+          something bigger. We saw that music could teach much more than notes and technique.
+        </p>
+        <p>
+          It can help students become more confident, more resilient, more expressive, and more
+          prepared for life.
+        </p>
+        <p>
+          We believe every student learns differently, so our lessons focus on encouragement,
+          creativity, and progress instead of pressure.
+        </p>
+
+        <div class="checklist">
+          <div class="check"><b>✓</b><div><strong>Safe, supportive environment</strong><br>Students of all ages feel comfortable growing at their own pace.</div></div>
+          <div class="check"><b>✓</b><div><strong>Lessons with purpose</strong><br>We build musical skill while also strengthening focus, communication, and confidence.</div></div>
+          <div class="check"><b>✓</b><div><strong>Creative learning</strong><br>Students are encouraged to explore songs, expression, and musical identity.</div></div>
+        </div>
+      </div>
+
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=1200&q=80" alt="Teacher helping a student during a music lesson">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80" alt="Young musicians learning and performing together">
+      </div>
+
+      <div>
+        <div class="eyebrow">Our teachers</div>
+        <h2>Instructors Who Inspire Young Learners</h2>
+        <p>
+          Our teachers include people who have been pursuing music their whole lives, along with
+          young and older mentors from different learning areas.
+        </p>
+        <p>
+          Some of our instructors are also university students studying fields such as science,
+          mathematics, arts, music, and education. That mix makes a big difference for young,
+          impressionable students.
+        </p>
+        <p>
+          Students benefit from mentors who bring musical passion, academic discipline, curiosity,
+          and positive energy into every lesson.
+        </p>
+
+        <div class="checklist">
+          <div class="check"><b>✓</b><div><strong>Lifelong musicians</strong><br>Teachers with years of dedication to piano, guitar, voice, and performance.</div></div>
+          <div class="check"><b>✓</b><div><strong>University role models</strong><br>Instructors studying sciences, maths, arts, music, and education.</div></div>
+          <div class="check"><b>✓</b><div><strong>Relatable mentors</strong><br>Strong examples for young students both musically and personally.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lessons">
+    <div class="container">
+      <div class="eyebrow">Programs</div>
+      <h2>Lessons and Musical Experiences</h2>
+      <p class="muted" style="max-width:760px;margin-bottom:28px;">
+        We offer a range of lesson types so students can find the right fit for their goals, experience level, and age.
+      </p>
+
+      <div class="grid-4">
+        <div class="card lesson-card">
+          <img src="https://images.unsplash.com/photo-1514119412350-e174d90d280e?auto=format&fit=crop&w=900&q=80" alt="Piano student during a lesson">
+          <div class="lesson-content">
+            <h3>Piano Lessons</h3>
+            <p class="muted">Build technique, rhythm, musicality, and confidence through engaging, personalized piano lessons.</p>
+          </div>
+        </div>
+
+        <div class="card lesson-card">
+          <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=900&q=80" alt="Guitar lesson">
+          <div class="lesson-content">
+            <h3>Guitar Lessons</h3>
+            <p class="muted">Learn chords, songs, rhythm, expression, and strong musical foundations at your own pace.</p>
+          </div>
+        </div>
+
+        <div class="card lesson-card">
+          <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="Voice lesson">
+          <div class="lesson-content">
+            <h3>Voice Lessons</h3>
+            <p class="muted">Develop tone, pitch, breath control, and performance confidence in a supportive environment.</p>
+          </div>
+        </div>
+
+        <div class="card lesson-card">
+          <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80" alt="Band class rehearsal">
+          <div class="lesson-content">
+            <h3>Band Classes</h3>
+            <p class="muted">Play with others, develop teamwork, and experience the creativity and energy of making music together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card feature">
+        <div class="icon">🎼</div>
+        <h3>What a Mock Lesson Looks Like</h3>
+        <p class="muted">
+          A typical lesson may include technique warm-up, song work, music theory basics, creative exercises or improvisation,
+          and a practice plan for the week ahead.
+        </p>
+      </div>
+
+      <div class="card feature">
+        <div class="icon">🤝</div>
+        <h3>Band Class Experience</h3>
+        <p class="muted">
+          Band classes help students listen, collaborate, stay in time, support each other, and build performance confidence in a fun group setting.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="eyebrow">Simple pricing</div>
+      <h2>Lesson Pricing</h2>
+      <p class="muted" style="max-width:740px;margin-bottom:28px;">
+        Clear and family-friendly pricing for in-home music lessons across Toronto and North York.
+      </p>
+
+      <div class="grid-3">
+        <div class="card price-card">
+          <div class="badge">Great for younger students</div>
+          <h3>30 Minute Lesson</h3>
+          <div class="price">$20</div>
+          <p class="muted">A shorter lesson length that works well for younger students beginning their musical journey.</p>
+          <ul class="price-list">
+            <li>Beginner-friendly pace</li>
+            <li>Music fundamentals</li>
+            <li>Build routine and confidence</li>
+          </ul>
+        </div>
+
+        <div class="card price-card" style="border:2px solid #ffcfaa;">
+          <div class="badge">Most popular</div>
+          <h3>45 Minute Lesson</h3>
+          <div class="price">$30</div>
+          <p class="muted">A balanced lesson option with time for technique, songs, creativity, and progress.</p>
+          <ul class="price-list">
+            <li>Strong weekly development</li>
+            <li>Great for most students</li>
+            <li>Flexible and effective</li>
+          </ul>
+        </div>
+
+        <div class="card price-card">
+          <div class="badge">Full lesson</div>
+          <h3>60 Minute Lesson</h3>
+          <div class="price">$40</div>
+          <p class="muted">Ideal for deeper instruction, older students, and those wanting faster progress.</p>
+          <ul class="price-list">
+            <li>More complete lesson structure</li>
+            <li>Technique, songs, and theory</li>
+            <li>Best for committed learners</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Convenience for families</div>
+        <h2>In-Home Lessons That Make Learning Easy</h2>
+        <p>
+          We make it most convenient for you. We come to your home, so families do not have to rush
+          to a studio or add extra driving to an already busy day.
+        </p>
+        <p>
+          Students often feel more comfortable learning in their own environment, which helps them
+          relax, focus, and enjoy the lesson more.
+        </p>
+
+        <div class="checklist">
+          <div class="check"><b>✓</b><div><strong>We come to you</strong><br>Lessons take place at home for maximum convenience.</div></div>
+          <div class="check"><b>✓</b><div><strong>Flexible scheduling</strong><br>We work around family routines and student availability.</div></div>
+          <div class="check"><b>✓</b><div><strong>Comfortable learning</strong><br>Students often do better in a familiar environment.</div></div>
+        </div>
+
+        <div class="area-wrap">
+          <span class="pill">Toronto</span>
+          <span class="pill">North York</span>
+          <span class="pill">Midtown</span>
+          <span class="pill">Downtown Toronto</span>
+          <span class="pill">Scarborough</span>
+          <span class="pill">Etobicoke</span>
+        </div>
+      </div>
+
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?auto=format&fit=crop&w=1200&q=80" alt="Student practicing music at home">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Trust builder</div>
+      <h2>What Parents Appreciate Most</h2>
+      <div class="grid-3">
+        <div class="card quote">
+          <p>My child became noticeably more confident after starting lessons. The teachers are encouraging, patient, and inspiring.</p>
+          <footer>Parent • North York</footer>
+        </div>
+        <div class="card quote">
+          <p>The in-home lessons make everything so much easier for our family. It is convenient, professional, and my son loves it.</p>
+          <footer>Parent • Toronto</footer>
+        </div>
+        <div class="card quote">
+          <p>This program is about more than music. It has helped with discipline, creativity, and self-expression in a really positive way.</p>
+          <footer>Parent • Toronto Area</footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="eyebrow">Schedule a lesson</div>
+      <h2>Clean and Simple Booking</h2>
+      <p class="muted" style="max-width:760px;margin-bottom:28px;">
+        Fill out the form and choose your preferred lesson details. This page is designed to feel easy and professional for parents.
+      </p>
+
+      <div class="booking">
+        <div class="card form-card">
+          <h3>Book Your Music Lesson</h3>
+          <p class="muted">Tell us a bit about the student and what you are looking for.</p>
+
+          <form onsubmit="handleBooking(event)">
+            <div class="row-2">
+              <input type="text" name="name" placeholder="Full Name" required>
+              <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="row-2">
+              <input type="tel" name="phone" placeholder="Phone Number" required>
+              <input type="text" name="address" placeholder="Home Address" required>
+            </div>
+
+            <div class="row-2">
+              <select name="instrument" required>
+                <option value="">Instrument Interest</option>
+                <option>Piano</option>
+                <option>Guitar</option>
+                <option>Voice / Singing</option>
+                <option>Band Classes</option>
+              </select>
+
+              <select name="level" required>
+                <option value="">Student Level</option>
+                <option>New Beginner</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+
+            <div class="row-2">
+              <input type="date" name="date" required>
+              <input type="time" name="time" required>
+            </div>
+
+            <textarea name="message" placeholder="Message: student age, goals, experience, or anything important you want us to know"></textarea>
+
+            <button class="btn btn-primary" type="submit">Submit Booking Request</button>
+
+            <div class="help">
+              Booking requests can be sent to <strong>ziskind.noah@gmail.com</strong>.<br>
+              To receive actual submissions, connect this form to your website platform’s form handler, Formspree, Web3Forms, or your site creator’s contact form system.
+            </div>
+
+            <div class="success" id="bookingSuccess">
+              Thanks! Your booking request has been prepared.
+            </div>
+          </form>
+        </div>
+
+        <div class="card calendar-card">
+          <h3>Schedule & Calendar</h3>
+          <p class="muted">
+            Choose your preferred lesson day and time. We will confirm availability and make the process as convenient as possible for your family.
+          </p>
+
+          <div class="calendar-grid">
+            <div class="slot">Mon 4:00 PM</div>
+            <div class="slot">Mon 5:00 PM</div>
+            <div class="slot">Tue 4:30 PM</div>
+            <div class="slot">Wed 5:00 PM</div>
+            <div class="slot">Thu 5:30 PM</div>
+            <div class="slot">Fri 4:00 PM</div>
+            <div class="slot">Sat 10:00 AM</div>
+            <div class="slot">Sat 11:00 AM</div>
+            <div class="slot">Sun 1:00 PM</div>
+          </div>
+
+          <div class="schedule-box">
+            <strong>Best upgrade for a real live calendar:</strong><br>
+            Replace this section with a Calendly or Google Booking embed if your website creator supports iframe embeds.
+          </div>
+
+          <div style="margin-top:18px;display:grid;gap:12px;">
+            <a class="btn btn-secondary" href="mailto:ziskind.noah@gmail.com?subject=Music Lesson Booking Request">Email a Booking Request</a>
+            <a class="btn btn-primary" href="tel:6475460644">Call 647-546-0644</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="eyebrow">Questions parents ask</div>
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <div class="card faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>What age can start music lessons?</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Students can often begin as early as age 5 depending on the instrument, attention span, and readiness.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Are beginners welcome?</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Yes. Many of our students start with no previous experience and grow quickly with supportive guidance.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Do students need their own instrument?</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Yes, having access to an instrument at home is highly recommended so students can practice between lessons.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>How often should students practice?</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Short, consistent practice during the week is usually the best way to build progress and confidence.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Do you offer in-home lessons?</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Yes. We make it convenient for families by coming directly to your home across Toronto, North York, and nearby areas.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>What do band classes help with?</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Band classes build creativity, collaboration, listening skills, teamwork, and performance confidence.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container chat-wrap">
+      <div>
+        <div class="eyebrow">Ask about lessons</div>
+        <h2>Music Lesson Assistant</h2>
+        <p class="muted">
+          This simple assistant helps answer common questions about pricing, instruments, beginners,
+          scheduling, and in-home lessons. It is included in the code and works with JavaScript only.
+        </p>
+
+        <div class="checklist">
+          <div class="check"><b>✓</b><div><strong>Helpful for parents</strong><br>Answers common questions quickly.</div></div>
+          <div class="check"><b>✓</b><div><strong>Simple built-in tool</strong><br>No external AI setup required for this version.</div></div>
+          <div class="check"><b>✓</b><div><strong>Expandable later</strong><br>You can replace it with a real AI chatbot in the future.</div></div>
+        </div>
+      </div>
+
+      <div class="card chatbot">
+        <div class="chat-head">Music Assistant</div>
+        <div class="chat-body" id="chatBody">
+          <div class="msg bot">Hi! I can answer questions about pricing, beginner lessons, instruments, in-home scheduling, and band classes.</div>
+        </div>
+        <div class="chat-input">
+          <input id="chatInput" type="text" placeholder="Ask a question...">
+          <button class="btn btn-primary" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="eyebrow">Contact</div>
+      <h2>Get in Touch</h2>
+      <div class="grid-3">
+        <div class="card contact-card">
+          <div class="icon">📞</div>
+          <h3>Phone</h3>
+          <p class="muted"><a href="tel:6475460644">647-546-0644</a></p>
+        </div>
+
+        <div class="card contact-card">
+          <div class="icon">📧</div>
+          <h3>Email</h3>
+          <p class="muted"><a href="mailto:ziskind.noah@gmail.com">ziskind.noah@gmail.com</a></p>
+        </div>
+
+        <div class="card contact-card">
+          <div class="icon">📍</div>
+          <h3>Service Area</h3>
+          <p class="muted">Toronto, Canada<br>North York and all Toronto areas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 style="color:#fff;margin-bottom:8px;">Toronto's Top Music Lessons</h3>
+        <p class="muted">
+          In-home piano, guitar, voice, and band classes that help students build confidence,
+          creativity, resilience, and communication.
+        </p>
+        <p style="margin-top:14px;">
+          Phone: <a href="tel:6475460644">647-546-0644</a><br>
+          Email: <a href="mailto:ziskind.noah@gmail.com">ziskind.noah@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#program">Program</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#booking">Schedule</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleBooking(event){
+      event.preventDefault();
+      document.getElementById('bookingSuccess').style.display = 'block';
+      event.target.reset();
+    }
+
+    function toggleFaq(button){
+      const content = button.nextElementSibling;
+      const symbol = button.querySelector('span:last-child');
+      const isOpen = content.style.display === 'block';
+
+      document.querySelectorAll('.faq-content').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.faq-btn span:last-child').forEach(el => el.textContent = '+');
+
+      if(!isOpen){
+        content.style.display = 'block';
+        symbol.textContent = '−';
+      }
+    }
+
+    function sendChat(){
+      const input = document.getElementById('chatInput');
+      const chatBody = document.getElementById('chatBody');
+      const text = input.value.trim();
+      if(!text) return;
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg user';
+      userMsg.textContent = text;
+      chatBody.appendChild(userMsg);
+
+      const lower = text.toLowerCase();
+      let reply = "Thanks for your question. Please contact us for more details about lessons and scheduling.";
+
+      if(lower.includes('price') || lower.includes('cost')){
+        reply = "Our pricing is $20 for 30 minutes, $30 for 45 minutes, and $40 for 60 minutes.";
+      } else if(lower.includes('beginner') || lower.includes('new')){
+        reply = "Yes, beginners are absolutely welcome. Many students start with no experience at all.";
+      } else if(lower.includes('instrument') || lower.includes('lessons') || lower.includes('offer')){
+        reply = "We offer piano, guitar, voice lessons, and band classes.";
+      } else if(lower.includes('home') || lower.includes('come to you') || lower.includes('in-home')){
+        reply = "Yes, we offer in-home lessons and come directly to your home across Toronto, North York, and surrounding areas.";
+      } else if(lower.includes('band')){
+        reply = "Band classes are available and help students build creativity, teamwork, listening skills, and performance confidence.";
+      } else if(lower.includes('age')){
+        reply = "Students can often begin around age 5 depending on the instrument and readiness.";
+      } else if(lower.includes('practice')){
+        reply = "We usually recommend short, consistent practice during the week to build confidence and steady progress.";
+      } else if(lower.includes('schedule') || lower.includes('book') || lower.includes('calendar') || lower.includes('time')){
+        reply = "You can use the booking section to choose a preferred date and time, then we confirm what works best for your family.";
+      } else if(lower.includes('teacher') || lower.includes('teachers')){
+        reply = "Our teachers include lifelong musicians as well as mentors from university backgrounds in science, mathematics, arts, music, and education.";
+      } else if(lower.includes('toronto') || lower.includes('north york') || lower.includes('area')){
+        reply = "We serve Toronto, North York, and surrounding Toronto areas with convenient in-home music lessons.";
+      }
+
+      const botMsg = document.createElement('div');
+      botMsg.className = 'msg bot';
+      botMsg.textContent = reply;
+      chatBody.appendChild(botMsg);
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+      input.value = '';
+    }
+
+    document.getElementById('chatInput').addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        sendChat();
+      }
+    });
+  </script>
+</body>
+</html>
